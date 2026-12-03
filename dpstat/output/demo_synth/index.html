@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>分析结果 · demo_synth</title>
+<style>
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; margin: 0; padding: 32px;
+         background: #f7f8fa; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 26px; }
+  h2 { font-size: 16px; margin: 34px 0 12px; padding-bottom: 6px;
+        border-bottom: 2px solid #e0e0e0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px;
+           box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .card p { margin: 10px 0 0; font-size: 13px; color: #444; }
+  .wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<h1>动作分析结果 · demo_synth</h1>
+<div class="meta">来源: 合成深蹲数据（3 个周期） · 帧数: 180 · fps: 30 · 生成时间: 2026-12-04 02:10:09</div>
+<h2>核心总览</h2>
+<div class="grid">
+<div class="card wide"><img src="dashboard.png" alt="dashboard.png"><p>汇总各主要指标，适合对外展示</p></div>
+</div>
+<h2>关键点位置（x / y）</h2>
+<div class="grid">
+<div class="card"><img src="landmark_positions_上肢.png" alt="landmark_positions_上肢.png"><p>各关键点归一化坐标随时间的变化</p></div>
+<div class="card"><img src="landmark_positions_下肢.png" alt="landmark_positions_下肢.png"><p>各关键点归一化坐标随时间的变化</p></div>
+<div class="card"><img src="landmark_positions_躯干与头.png" alt="landmark_positions_躯干与头.png"><p>各关键点归一化坐标随时间的变化</p></div>
+</div>
+<h2>关节角度</h2>
+<div class="grid">
+<div class="card"><img src="joint_angles.png" alt="joint_angles.png"><p>主要关节的内角随时间变化</p></div>
+</div>
+<h2>角速度</h2>
+<div class="grid">
+<div class="card"><img src="joint_angular_velocity.png" alt="joint_angular_velocity.png"><p>关节角度对时间的导数 (°/s)</p></div>
+</div>
+<h2>角加速度</h2>
+<div class="grid">
+<div class="card"><img src="joint_angular_acceleration.png" alt="joint_angular_acceleration.png"><p>角速度对时间的导数 (°/s²)</p></div>
+</div>
+<h2>关键点速率</h2>
+<div class="grid">
+<div class="card"><img src="landmark_speed_上肢.png" alt="landmark_speed_上肢.png"><p>关键点速度模长（归一化单位/s）</p></div>
+<div class="card"><img src="landmark_speed_下肢.png" alt="landmark_speed_下肢.png"><p>关键点速度模长（归一化单位/s）</p></div>
+<div class="card"><img src="landmark_speed_躯干与头.png" alt="landmark_speed_躯干与头.png"><p>关键点速度模长（归一化单位/s）</p></div>
+</div>
+<h2>关键点加速度</h2>
+<div class="grid">
+<div class="card"><img src="landmark_acceleration.png" alt="landmark_acceleration.png"><p>关键点加速度分量（归一化单位/s²）</p></div>
+</div>
+<h2>躯干与对称性</h2>
+<div class="grid">
+<div class="card"><img src="torso_posture.png" alt="torso_posture.png"><p>躯干倾角、肩线倾角、左右对称度</p></div>
+</div>
+<h2>统计表</h2>
+<div class="grid">
+<div class="card"><img src="joint_angle_table.png" alt="joint_angle_table.png"><p>关节角度统计汇总</p></div>
+</div>
+</body>
+</html>
