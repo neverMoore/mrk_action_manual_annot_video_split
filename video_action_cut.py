@@ -2,9 +2,7 @@
 """
 
 import re
-import numpy as np
 import cv2
-import imageio
 from pathlib import Path
 import argparse
 import tqdm
@@ -14,7 +12,7 @@ import shutil
 from parse_annot import parse_annotation
 from open_video import open_video, release_video, get_video_base_info
 
-def glob_data(file_dir:str)->list:
+def glob_data(file_dir:str)->dict:
     file_dir = Path(file_dir)
     if not file_dir.exists():
         raise RuntimeWarning("Input directory: {} does not exists".format(file_dir))
