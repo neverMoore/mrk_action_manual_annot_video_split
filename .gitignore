@@ -1,3 +1,8 @@
-__pycache__ # cache files 
-.vscode # vscode configs
-*.task # mediapipe model file
+# cache files
+__pycache__
+
+# vscode configs
+.vscode
+
+# mediapipe model file
+*.task
