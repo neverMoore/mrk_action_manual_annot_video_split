@@ -46,8 +46,8 @@ def get_video_base_info(cap)->dict:
     w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     return {"frames":total, "fps":fps, "height":h, "width":w}
+
 if __name__ == '__main__':
-        
     video = r"E:\00projects\mediapip\CES动作示例&标注log\侧平举错误.MOV"
     cap = open_video(video)
     print(get_video_base_info(cap))
