@@ -20,7 +20,6 @@ _MODEL_BY_COMPLEXITY = {
     2: "pose_landmarker_heavy.task",
 }
 
-
 def estimate_landmarks(
     source: Union[str, int, np.ndarray],
     model_complexity: int = 1,
