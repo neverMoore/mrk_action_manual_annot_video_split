@@ -132,7 +132,7 @@ def main(argv: list) -> None:
         path = argv[2]
         profile = argv[3] if len(argv) > 3 else ("squat" if mode == "video" else "generic")
 
-        from estimating import estimate_landmarks
+        from landmarks.estimating import estimate_landmarks
         import cv2
 
         if mode == "image":
