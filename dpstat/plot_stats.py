@@ -674,7 +674,7 @@ def _load_sequence(mode: str, path: Optional[str]) -> Tuple[List[Optional[np.nda
     if not path:
         raise ValueError(f"{mode} 模式需要提供路径")
 
-    from estimating import estimate_landmarks
+    from landmarks.estimating import estimate_landmarks
 
     if mode == "image":
         import cv2

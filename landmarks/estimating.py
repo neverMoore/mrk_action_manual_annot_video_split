@@ -6,6 +6,8 @@ import cv2
 import mediapipe as mp
 from typing import Union, List, Optional
 
+from pathlib import Path
+
 # Tasks API 顶点/连接/绘图工具
 BaseOptions = mp.tasks.BaseOptions
 PoseLandmarker = mp.tasks.vision.PoseLandmarker
@@ -57,13 +59,17 @@ def estimate_landmarks(
         坐标 x、y 为归一化到 [0, 1] 的值，z 为相对深度。
     """
     # 解析模型文件路径
-    model_asset_path = 'F:\\01Work\\pose_landmarker_full.task'
+    model_asset_path = '../test/pose_landmarker_full.task'
     if model_asset_path is None:
         model_asset_path = _MODEL_BY_COMPLEXITY[model_complexity]
 
     is_image = isinstance(source, np.ndarray)
     running_mode = VisionRunningMode.IMAGE if is_image else VisionRunningMode.VIDEO
-
+    # 配置模型运行等属性
+    p = Path(model_asset_path).resolve()
+    if not p.exists():
+        p = Path('.').resolve().parent / 'test/pose_landmarker_full.tast'
+    model_asset_path = str(p)
     options = PoseLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=model_asset_path),
         running_mode=running_mode,
@@ -105,9 +111,9 @@ def estimate_landmarks(
                         PoseLandmarksConnections.POSE_LANDMARKS,
                     )
                 cv2.imshow("Pose Landmarks", image_bgr)
-                cv2.imwrite(r"F:\01Work\mrk_action_manual_annot_video_split\test\detected_result_image.jpg", image_bgr)
+                cv2.imwrite(r"..t\test\detected_result_image.jpg", image_bgr)
                 if cv2.waitKey(-1) & 0xFF == 'q':  # ESC 退出
-                    cv2.imwrite(r"F:\01Work\mrk_action_manual_annot_video_split\test\detected_result_image.jpg", image_bgr)
+                    cv2.imwrite(r"..\test\detected_result_image.jpg", image_bgr)
                     cv2.destroyAllWindows()
 
             return all_landmarks
@@ -232,7 +238,7 @@ if __name__ == "__main__":
     # seq = estimate_landmarks(0, draw=True)
 
     # 使用示例 3: 单张图像
-    image_file = r"F:\01Work\mrk_action_manual_annot_video_split\test\000000025057.jpg"
+    image_file = r"..\test\000000025057.jpg"
     # img = cv2.imread("test.jpg")
     img = cv2.imread(image_file)
     seq = estimate_landmarks(img, draw=True)
