@@ -1,0 +1,13 @@
+{
+  "video": "IMG_9910.MOV",
+  "video_path": "F:/01Work/IMG_9910.MOV",
+  "fps": 29.98739495798319,
+  "frame_count": 4758,
+  "mode": "手动区间",
+  "segment": {
+    "start_frame": 1,
+    "end_frame": 300,
+    "start_time": 0.033347344822754664,
+    "end_time": 10.004203446826399
+  }
+}
