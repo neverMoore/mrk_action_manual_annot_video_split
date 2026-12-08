@@ -27,61 +27,18 @@ e-mail: maieb2011@sina.com, mabei@merarh.com
 每帧返回结果的 json 结构体
 """
 
-from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import List, Optional, Union
 import yaml
 import numpy as np
 import cv2
 import mediapipe as mp
 
-# Tasks API 常用对象（从 mediapipe 顶层别名获取，保持与旧实现一致）
-BaseOptions = mp.tasks.BaseOptions
-PoseLandmarker = mp.tasks.vision.PoseLandmarker
-PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
-PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
-VisionRunningMode = mp.tasks.vision.RunningMode
+import sys
+from pathlib import Path
+upath = Path(__file__).resolve().parent.parent / 'utils'
+sys.path.insert(0, str(upath))
+from parse_cfg import parse_yaml_file
 
-NUM_LANDMARKS = 33
-
-# 不同模型复杂度对应的 .task 模型文件名
-_MODEL_BY_COMPLEXITY = {
-    0: "pose_landmarker_lite.task",
-    1: "pose_landmarker_full.task",
-    2: "pose_landmarker_heavy.task",
-}
-
-
-# --------------------------------------------------------------------------
-# 配置
-# --------------------------------------------------------------------------
-@dataclass
-class PoseConfig:
-    """姿态检测配置。"""
-    model_complexity: int = 1                      # 0=Lite, 1=Full, 2=Heavy
-    model_asset_path: Optional[str] = None         # 显式指定 .task 路径（优先）
-    min_detection_confidence: float = 0.5
-    min_tracking_confidence: float = 0.5
-    num_poses: int = 1
-    # 额外的模型搜索目录（相对路径会按 cwd / 模块目录 / 项目根依次尝试）
-    search_dirs: List[str] = field(default_factory=list)
-
-
-BaseOptions = mp.tasks.BaseOptions
-PoseLandmarker = mp.tasks.vision.PoseLandmarker
-PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
-VisionRunningMode = mp.tasks.vision.RunningMode
-
-options = PoseLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path="pose_landmarker_lite.task"),
-    running_mode=VisionRunningMode.IMAGE,
-    num_poses=1,
-)
-
-# --------------------------------------------------------------------------
-# 主类
-# --------------------------------------------------------------------------
 class PoseLandMarker:
     """
     人体姿态关键点检测器（类封装）。
@@ -102,23 +59,30 @@ class PoseLandMarker:
     landmarker(MediaPipe 的 landmarker 在创建时即绑定 running_mode)。
     """
 
-    def __init__(self, cfg: Optional[PoseConfig] = None) -> None:
-        self.cfg = cfg or PoseConfig()
+    def __init__(self, cfg:str) -> None:
+        #  stay consistent with the legacy implementation
+        BaseOptions = mp.tasks.BaseOptions
+        PoseLandmarker = mp.tasks.vision.PoseLandmarker
+        PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
+        PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
+        VisionRunningMode = mp.tasks.vision.RunningMode
+                        
         # 每个 running_mode 缓存一个 landmarker 实例
-        self._landmarkers: dict = {}
-        self.model_asset = str()
-        self.factory = mp.tasks.vision.PoseLandmarker
-        self.base_options = mp.tasks.BaseOptions
-        self.estimator_options = mp.tasks.vision.PoseLandmarkerOptions
-        self.running_mode = mp.tasks.vision.RunningMode
+        self.factory = PoseLandMarker
+        self.base_options = BaseOptions
+        self.estimator_options = PoseLandmarkerOptions
+        self.pose_landmarks_connections = PoseLandmarksConnections
+        self.running_mode = VisionRunningMode
+        self.cfg = cfg        
+        self.cfg = self._parse_cfg(cfg)
+        self.model_asset = self._resolve_model_path()
+        
+        self.estimator = self._get_landmarker(self.cfg)
+        
+    def _parse_cfg(self, cfg):
+        self.cfg = parse_yaml_file(cfg)
+        return self.cfg
 
-        options = self.estimator_options(
-            base_options = self.base_options(self.model_asset),
-            running_mode = self.running_mode.IMAGE,
-            num_poses = 1,
-        )
-
-        self.estimator = self.factory.create_from_options(options)
 
     # ---------------- 上下文管理 ----------------
     def __enter__(self) -> "PoseLandMarker":
@@ -129,70 +93,60 @@ class PoseLandMarker:
 
     # ---------------- 模型路径解析 ----------------
     def _resolve_model_path(self) -> str:
-        """按优先级解析存在的模型文件路径；找不到则抛错并给出提示。"""
-        cfg = self.cfg
-        candidates: List[Path] = []
-        if cfg.model_asset_path:
-            candidates.append(Path(cfg.model_asset_path))
-
-        default_name = _MODEL_BY_COMPLEXITY.get(cfg.model_complexity,
-                                                _MODEL_BY_COMPLEXITY[1])
-        candidates.append(Path(default_name))
-
-        # 在若干搜索目录中查找
-        module_dir = Path(__file__).resolve().parent      # landmarks/
-        project_root = module_dir.parent                  # 项目根
-        search_dirs = [Path.cwd(), module_dir, project_root]
-        search_dirs += [Path(d) for d in cfg.search_dirs]
-
-        expanded: List[Path] = []
-        for c in candidates:
-            if c.is_absolute():
-                expanded.append(c)
-            else:
-                for d in search_dirs:
-                    expanded.append(d / c)
-
-        for p in expanded:
-            try:
-                if p.exists() and p.is_file():
-                    return str(p.resolve())
-            except OSError:
-                continue
-
+        search_dir = Path().cwd().resolve() / "test"
+        model_asset_path = Path(self.cfg.get('model_asset')) if self.cfg.get('model_asset', None) else None
+        
+        if not model_asset_path.exists():
+            model_asset = 'pose_landmarker_%s.task' % self.cfg.get('model_complexity', 'full')
+            model_asset_path = search_dir / model_asset
+        
+        if model_asset_path.exists():
+            return model_asset_path
+        
         raise FileNotFoundError(
-            f"未找到姿态模型文件 {default_name}。请将 .task 文件放到项目根目录，"
-            f"或通过 PoseConfig(model_asset_path=...) 显式指定。"
-            f"已尝试：{[str(p) for p in expanded]}"
+            f"Can not find pose model asset: {self.cfg.get('model_asset')}。please set it right,"
+            f"or place the default model asset file to project_dir / test。"
+            f"Currently can not find the model asset file"
         )
 
     # ---------------- landmarker 管理 ----------------
-    def _get_landmarker(self, running_mode):
-        """获取（或按 running_mode 创建）对应的 PoseLandmarker。"""
-        if running_mode in self._landmarkers:
-            return self._landmarkers[running_mode]
+    def _get_landmarker(self, cfg):
+               
+        #  stay consistent with the legacy implementation
+        BaseOptions = mp.tasks.BaseOptions
+        PoseLandmarker = mp.tasks.vision.PoseLandmarker
+        PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
+        PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
+        VisionRunningMode = mp.tasks.vision.RunningMode
+                
+        # 每个 running_mode 缓存一个 landmarker 实例
+        
+        model_options = cfg.get('model_options', None)
+        
+        running_mode = cfg.get('running_mode', 'image')
+        if running_mode.lower() == 'image':
+            running_mode = VisionRunningMode.IMAGE
+        elif running_mode.lower() == 'video':
+            running_mode = VisionRunningMode.VIDEO
+        elif running_mode.isdigit():
+            running_mode = int(running_mode) # camera index
+                
+        num_pose = cfg.get('num_pose', 1)
+        num_pose = int(num_pose)
+
+        options = PoseLandmarkerOptions(
+            base_options = BaseOptions(model_asset_path=str(self.model_asset)),
+            running_mode = running_mode,
+            num_poses = num_pose,
+        )
         
         if running_mode != self.running_mode: # running mode changed, so need to create the estimator agant.
             options = self.estimator_options(
-                base_options = self.base_options(self.model_asset),
-                running_mode = running_mode,
+                base_options = self.base_options(model_asset_path=str(self.model_asset)),
+                running_mode = VisionRunningMode.IMAGE,
                 num_poses = 1,
             )
-            self.estimator = self.factory.create_from_options(options)
-        
-
-
-        model_path = self._resolve_model_path()
-        options = PoseLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=model_path),
-            running_mode=running_mode,
-            num_poses=self.cfg.num_poses,
-            min_pose_detection_confidence=self.cfg.min_detection_confidence,
-            min_tracking_confidence=self.cfg.min_tracking_confidence,
-        )
-        landmarker = PoseLandmarker.create_from_options(options)
-        self._landmarkers[running_mode] = landmarker
-        return landmarker
+        return mp.tasks.vision.PoseLandmarker.create_from_options(options)
 
     # ---------------- 辅助 ----------------
     @staticmethod
@@ -203,7 +157,7 @@ class PoseLandMarker:
         return mp.Image(image_format=mp.ImageFormat.SRGB, data=image_rgb)
 
     @staticmethod
-    def _extract(result) -> Optional[np.ndarray]:
+    def _extract(result):
         """从检测结果中取首个姿态的 (33,3) 关键点，无则 None。"""
         if not getattr(result, "pose_landmarks", None):
             return None
@@ -214,6 +168,7 @@ class PoseLandMarker:
 
     def __draw(self, image_bgr: np.ndarray, result) -> np.ndarray:
         """把检测结果绘制到图像上（原地修改并返回）。"""
+        PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
         if getattr(result, "pose_landmarks", None):
             mp.tasks.vision.drawing_utils.draw_landmarks(
                 image_bgr,
@@ -223,14 +178,11 @@ class PoseLandMarker:
         return image_bgr
 
     # ---------------- 检测：单张图像 ----------------
-    def estimate_image(
-        self,
-        image_bgr: np.ndarray,
-        draw: bool = False,
-    ) -> List[Optional[np.ndarray]]:
+    def estimate_image(self, image_bgr: np.ndarray, draw: bool = False,
+    ):
         """对单张 BGR 图像做检测，返回 [ None | (33,3) ] 的单元素列表。"""
-        landmarker = self._get_landmarker(VisionRunningMode.IMAGE)
-        result = landmarker.detect(self._to_mp_image(image_bgr))
+        
+        result = self.estimator.detect(self._to_mp_image(image_bgr))
 
         if draw:
             self.__draw(image_bgr, result)
@@ -243,10 +195,10 @@ class PoseLandMarker:
     # ---------------- 检测：视频 / 摄像头 ----------------
     def estimate_video(
         self,
-        source: Union[str, int],
+        source,
         draw: bool = False,
         progress_cb=None,
-    ) -> List[Optional[np.ndarray]]:
+    ):
         """
         对视频文件或摄像头逐帧检测。
 
@@ -264,7 +216,7 @@ class PoseLandMarker:
             fps = 30.0
         total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
 
-        all_landmarks: List[Optional[np.ndarray]] = []
+        all_landmarks = []
         frame_idx = 0
         try:
             while True:
@@ -298,10 +250,10 @@ class PoseLandMarker:
     # ---------------- 统一入口 ----------------
     def estimate_landmarks(
         self,
-        source: Union[str, int, np.ndarray],
+        source,
         draw: bool = False,
         progress_cb=None,
-    ) -> List[Optional[np.ndarray]]:
+    ):
         """
         统一检测入口，自动区分图像 / 视频 / 摄像头。
 
@@ -324,14 +276,16 @@ class PoseLandMarker:
         return self.estimate_video(source, draw=draw, progress_cb=progress_cb)
 
     # ---------------- 便捷调用 ----------------
-    def __call__(self, source, draw: bool = False, progress_cb=None) -> List[Optional[np.ndarray]]:
+    def __call__(self, source, draw: bool = False, progress_cb=None):
         return self.estimate_landmarks(source, draw=draw, progress_cb=progress_cb)
 
 
 if __name__ == "__main__":
     from pathlib import Path
-    
-    img_file = Path('.').resolve() / "test/000000051314.jpg"
+
+    # 以项目根为基准定位测试图片，避免受当前工作目录影响。
+    project_root = Path(__file__).resolve().parent.parent
+    img_file = project_root / "test/000000051314.jpg"
 
     # 示例 1: 视频
     # with PoseLandMarker() as est:
@@ -342,11 +296,15 @@ if __name__ == "__main__":
     #     seq = est.estimate_landmarks(0, draw=True)
 
     # 示例 3: 单张图像（命令行传图片路径
-    if img_file.exists():
-        img_arr = cv2.imread(str(img_file), cv2.IMREAD_UNCHANGED)
-        with PoseLandMarker() as est:
-            result = est.estimate_image(img_arr, draw=True)
-            print("检测到关键点:", result[0].shape if result[0] is not None else None)
-    else:
-        print("No image Input!")
+    # if img_file.exists():
+    #     img_arr = cv2.imread(str(img_file), cv2.IMREAD_UNCHANGED)
+    #     with PoseLandMarker() as est:
+    #         result = est.estimate_image(img_arr, draw=True)
+    #         print("检测到关键点:", result[0].shape if result[0] is not None else None)
+    # else:
+    #     print("No image Input!")
+    cfg_file = Path().cwd().resolve() / 'landmarks/cfg_model.yaml'
+    estimator = PoseLandMarker(cfg_file)
+    img_arr = cv2.imread(img_file, cv2.IMREAD_UNCHANGED)
+    result = estimator(img_arr, draw=True)
     print("~~~~~~~~~~ Running over! ~~~~~~~~~~")
