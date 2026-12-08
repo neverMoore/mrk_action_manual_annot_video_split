@@ -5,12 +5,12 @@
 #   huge:
 model_complexity: full
 # model file
-model_asset: F:/Downloads/pose_landmarker_full2.task
+model_asset: null # F:/Downloads/pose_landmarker_full2.task
 # running_mode: 
 # 'image': single image.
 # 'stream':  video stream
 # 'int':  camera device index
-running_mode: 'image'
+running_mode: image
 # num_poses: how many people will detect.
 num_poses: 1
 #
@@ -38,9 +38,12 @@ landmarks: # odd number means left, even number means right
         leg: 23 25 27 24 26 28
         foot: 27 29 31 28 30 32
 
+camera_usable: False
 camera:
     fx: 743.353
     fy: 743.443
     cx: 956.802
     cy: 540.855
     s: 1.000    # scale
+#
+image_shape: 640 480

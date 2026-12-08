@@ -27,8 +27,6 @@ e-mail: maieb2011@sina.com, mabei@merarh.com
 每帧返回结果的 json 结构体
 """
 
-
-import yaml
 import numpy as np
 import cv2
 import mediapipe as mp
@@ -41,44 +39,19 @@ from parse_cfg import parse_yaml_file
 
 class PoseLandMarker:
     """
-    人体姿态关键点检测器（类封装）。
-
-    典型用法
-    --------
-        # 一次性使用（推荐，自动释放）
-        with PoseLandMarker() as est:
-            seq = est.estimate_landmarks("input.mp4")
-
-        # 复用实例
-        est = PoseLandMarker(PoseConfig(model_complexity=2))
-        seq_video = est.estimate_landmarks("input.mp4")
-        seq_img = est.estimate_landmarks(cv2.imread("a.jpg"))
-        est.close()
-
-    同一个实例既可用于视频也可用于图像：内部会按需为不同 RunningMode 创建
-    landmarker(MediaPipe 的 landmarker 在创建时即绑定 running_mode)。
     """
-
     def __init__(self, cfg:str) -> None:
-        #  stay consistent with the legacy implementation
-        BaseOptions = mp.tasks.BaseOptions
-        PoseLandmarker = mp.tasks.vision.PoseLandmarker
-        PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
-        PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
-        VisionRunningMode = mp.tasks.vision.RunningMode
-                        
-        # 每个 running_mode 缓存一个 landmarker 实例
-        self.factory = PoseLandMarker
-        self.base_options = BaseOptions
-        self.estimator_options = PoseLandmarkerOptions
-        self.pose_landmarks_connections = PoseLandmarksConnections
-        self.running_mode = VisionRunningMode
         self.cfg = cfg        
         self.cfg = self._parse_cfg(cfg)
+
+        self.camera = dict({'fx': 1.0, 'fy':1.0, 'cx':1.0, 'cy': 1.0, 's': 1.0}) # default camera
+        self.camera = self._estimate_camera()
+
+        self.landmarks = dict( )
+        self.landmarks = self._landmarks_index()
         self.model_asset = self._resolve_model_path()
-        
         self.estimator = self._get_landmarker(self.cfg)
-        
+
     def _parse_cfg(self, cfg):
         self.cfg = parse_yaml_file(cfg)
         return self.cfg
@@ -91,12 +64,58 @@ class PoseLandMarker:
     def __exit__(self, exc_type, exc, tb) -> None:
         self.close()
 
+    def _estimate_camera(self, im_shape=None):
+        if self.cfg.get('camera_usable', False):
+            self.camera = self.cfg.get('camera', None)
+        elif self.cfg.get('image_shape', False):
+            im_shape = [float(d) for d in self.cfg.get('image_shape').split(' ')] # not given the camera parameters.
+            height = im_shape[0]
+            width = im_shape[1]
+            self.camera['fx'] = width
+            self.camera['fy'] = height
+            self.camera['cx'] = width / 2.0
+            self.camera['cy'] = height / 2.0
+
+        return self.camera
+    
+    @staticmethod
+    def _convert_digit(str_space):
+        return [int(d) for d in str_space.split(' ')]
+    
+    def _landmarks_index(self):
+        self.landmarks = self.cfg.get('landmarks', None)
+        self.landmarks['head']['nose'] = int(self.landmarks['head']['nose'])
+
+        index = self.landmarks['head']['eye']
+        index = [int(d) for d in index.split(' ')]
+        self.landmarks['head']['eye'] = index
+
+        index = self.landmarks['head']['mouth']
+        index = [int(d) for d in index.split(' ')]
+        self.landmarks['head']['mouth'] = index
+
+        index = self.landmarks['body']['hand']
+        index = [int(d) for d in index.split(' ')]
+        self.landmarks['body']['hand'] = index
+
+        self.landmarks['body']['arm'] = self._convert_digit(self.landmarks['body']['arm'])
+        self.landmarks['body']['trunk']['shoulder'] = self._convert_digit(self.landmarks['body']['trunk']['shoulder'])
+        self.landmarks['body']['trunk']['hip'] = self._convert_digit(self.landmarks['body']['trunk']['hip'])
+        self.landmarks['body']['leg'] = self._convert_digit(self.landmarks['body']['leg'])
+        self.landmarks['body']['foot'] = self._convert_digit(self.landmarks['body']['foot'])
+
+        self.landmarks['trunk'] = []
+        self.landmarks['trunk'].extend(self.landmarks['body']['trunk']['shoulder'])
+        self.landmarks['trunk'].extend(self.landmarks['body']['trunk']['hip'])
+        
+        return self.landmarks
+
     # ---------------- 模型路径解析 ----------------
     def _resolve_model_path(self) -> str:
         search_dir = Path().cwd().resolve() / "test"
         model_asset_path = Path(self.cfg.get('model_asset')) if self.cfg.get('model_asset', None) else None
         
-        if not model_asset_path.exists():
+        if not model_asset_path or not model_asset_path.exists():
             model_asset = 'pose_landmarker_%s.task' % self.cfg.get('model_complexity', 'full')
             model_asset_path = search_dir / model_asset
         
@@ -118,11 +137,8 @@ class PoseLandMarker:
         PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
         PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
         VisionRunningMode = mp.tasks.vision.RunningMode
-                
-        # 每个 running_mode 缓存一个 landmarker 实例
         
         model_options = cfg.get('model_options', None)
-        
         running_mode = cfg.get('running_mode', 'image')
         if running_mode.lower() == 'image':
             running_mode = VisionRunningMode.IMAGE
@@ -130,6 +146,8 @@ class PoseLandMarker:
             running_mode = VisionRunningMode.VIDEO
         elif running_mode.isdigit():
             running_mode = int(running_mode) # camera index
+        else:
+            running_mode = VisionRunningMode.IMAGE
                 
         num_pose = cfg.get('num_pose', 1)
         num_pose = int(num_pose)
@@ -139,14 +157,8 @@ class PoseLandMarker:
             running_mode = running_mode,
             num_poses = num_pose,
         )
-        
-        if running_mode != self.running_mode: # running mode changed, so need to create the estimator agant.
-            options = self.estimator_options(
-                base_options = self.base_options(model_asset_path=str(self.model_asset)),
-                running_mode = VisionRunningMode.IMAGE,
-                num_poses = 1,
-            )
-        return mp.tasks.vision.PoseLandmarker.create_from_options(options)
+        estimator = PoseLandmarker.create_from_options(options)
+        return estimator
 
     # ---------------- 辅助 ----------------
     @staticmethod
@@ -158,15 +170,20 @@ class PoseLandMarker:
 
     @staticmethod
     def _extract(result):
-        """从检测结果中取首个姿态的 (33,3) 关键点，无则 None。"""
+        """extract the pose_landmarks and pose_world_landmarks"""
         if not getattr(result, "pose_landmarks", None):
             return None
-        return np.array(
-            [[lm.x, lm.y, lm.z] for lm in result.pose_landmarks[0]],
-            dtype=np.float32,
+        
+        pose_landmarks = np.array(
+            [[lm.x, lm.y, lm.z, lm.visibility, lm.presence] for lm in result.pose_landmarks[0]]
+        )
+        world_pose_landmarks = np.array(
+            [[lm.x, lm.y, lm.z, lm.visibility, lm.presence] for lm in result.pose_world_landmarks[0]]
         )
 
-    def __draw(self, image_bgr: np.ndarray, result) -> np.ndarray:
+        return {"pose_landmarks": pose_landmarks, "world_landmarks": world_pose_landmarks}
+
+    def _draw(self, image_bgr: np.ndarray, result) -> np.ndarray:
         """把检测结果绘制到图像上（原地修改并返回）。"""
         PoseLandmarksConnections = mp.tasks.vision.PoseLandmarksConnections
         if getattr(result, "pose_landmarks", None):
@@ -178,38 +195,25 @@ class PoseLandMarker:
         return image_bgr
 
     # ---------------- 检测：单张图像 ----------------
-    def estimate_image(self, image_bgr: np.ndarray, draw: bool = False,
-    ):
+    def estimate_image(self, image_bgr: np.ndarray, draw: bool = False):
         """对单张 BGR 图像做检测，返回 [ None | (33,3) ] 的单元素列表。"""
-        
         result = self.estimator.detect(self._to_mp_image(image_bgr))
 
         if draw:
-            self.__draw(image_bgr, result)
+            self._draw(image_bgr, result)
             cv2.imshow("Pose Landmarks", image_bgr)
-            cv2.waitKey(0)
-            cv2.destroyAllWindows()
+            ch = cv2.waitKey(0) & 0xFF
+            if ch == ord('q'):
+                cv2.destroyAllWindows()
 
-        return [self._extract(result)]
+        return self._extract(result)
 
     # ---------------- 检测：视频 / 摄像头 ----------------
-    def estimate_video(
-        self,
-        source,
-        draw: bool = False,
-        progress_cb=None,
-    ):
-        """
-        对视频文件或摄像头逐帧检测。
-
-        progress_cb(done, total) 可选：每帧回调，total 未知时为 0。
-        """
-        landmarker = self._get_landmarker(VisionRunningMode.VIDEO)
-
+    def estimate_video(self, source, draw: bool = False, progress_cb=None):
         cap = cv2.VideoCapture(source)
         if not cap.isOpened():
             cap.release()
-            raise ValueError(f"无法打开视频源: {source}")
+            raise ValueError(f"Can not open: {source}")
 
         fps = cap.get(cv2.CAP_PROP_FPS)
         if not fps or fps <= 0:
@@ -223,20 +227,15 @@ class PoseLandMarker:
                 ret, frame = cap.read()
                 if not ret:
                     break
-
-                # 视频模式要求单调递增的毫秒时间戳
                 timestamp_ms = int(frame_idx * 1000 / fps)
-                result = landmarker.detect_for_video(
-                    self._to_mp_image(frame), timestamp_ms)
+                result = self.estimator.detect_for_video(self._to_mp_image(frame), timestamp_ms)
                 frame_idx += 1
 
                 all_landmarks.append(self._extract(result))
 
-                if progress_cb is not None:
-                    progress_cb(frame_idx, total)
-
                 if draw:
-                    self.__draw(frame, result)
+                    self._draw(frame, result)
+                    cv2.namedWindow("Pose Landmarks", cv2.WINDOW_AUTOSIZE)
                     cv2.imshow("Pose Landmarks", frame)
                     if cv2.waitKey(1) & 0xFF == 27:  # ESC 退出
                         break
@@ -248,63 +247,27 @@ class PoseLandMarker:
         return all_landmarks
 
     # ---------------- 统一入口 ----------------
-    def estimate_landmarks(
-        self,
-        source,
-        draw: bool = False,
-        progress_cb=None,
-    ):
-        """
-        统一检测入口，自动区分图像 / 视频 / 摄像头。
-
-        参数
-        ----
-        source : str | int | np.ndarray
-            - str : 视频文件路径
-            - int : 摄像头索引
-            - np.ndarray : 单张 BGR 图像
-        draw : bool   是否实时显示
-        progress_cb : callable(done, total)  仅视频模式有效
-
-        返回
-        ----
-        List[Optional[np.ndarray]]
-            每帧 (33, 3) 归一化关键点或 None。
-        """
-        if isinstance(source, np.ndarray):
+    def estimate_landmarks(self, source, draw: bool = False, progress_cb=None):
+        if isinstance(source, np.ndarray): # image
             return self.estimate_image(source, draw=draw)
-        return self.estimate_video(source, draw=draw, progress_cb=progress_cb)
+        return self.estimate_video(source, draw=draw)
 
     # ---------------- 便捷调用 ----------------
     def __call__(self, source, draw: bool = False, progress_cb=None):
         return self.estimate_landmarks(source, draw=draw, progress_cb=progress_cb)
 
-
 if __name__ == "__main__":
     from pathlib import Path
 
-    # 以项目根为基准定位测试图片，避免受当前工作目录影响。
     project_root = Path(__file__).resolve().parent.parent
     img_file = project_root / "test/000000051314.jpg"
 
-    # 示例 1: 视频
-    # with PoseLandMarker() as est:
-    #     seq = est.estimate_landmarks("input.mp4", draw=True)
-
-    # 示例 2: 摄像头
-    # with PoseLandMarker() as est:
-    #     seq = est.estimate_landmarks(0, draw=True)
-
-    # 示例 3: 单张图像（命令行传图片路径
-    # if img_file.exists():
-    #     img_arr = cv2.imread(str(img_file), cv2.IMREAD_UNCHANGED)
-    #     with PoseLandMarker() as est:
-    #         result = est.estimate_image(img_arr, draw=True)
-    #         print("检测到关键点:", result[0].shape if result[0] is not None else None)
-    # else:
-    #     print("No image Input!")
     cfg_file = Path().cwd().resolve() / 'landmarks/cfg_model.yaml'
     estimator = PoseLandMarker(cfg_file)
     img_arr = cv2.imread(img_file, cv2.IMREAD_UNCHANGED)
     result = estimator(img_arr, draw=True)
-    print("~~~~~~~~~~ Running over! ~~~~~~~~~~")
+    print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
+
+    video_file = f"f:/01Work/IMG_9904.mp4"
+    v_result = estimator(video_file, draw=True)
+    print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
