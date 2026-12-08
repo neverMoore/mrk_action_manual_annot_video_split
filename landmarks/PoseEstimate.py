@@ -13,6 +13,8 @@ class PoseLandMarker:
     '''
     '''
     def __init__(self, cfg):
+        self.frame_landmarks = dict()
+        self.
         pass
     
     def __call__(self, image, cfg=None):
