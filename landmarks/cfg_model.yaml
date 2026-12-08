@@ -1,0 +1,46 @@
+
+# model complexity:
+#   lite: 
+#   full:
+#   huge:
+model_complexity: full
+# model file
+model_asset: None
+# running_mode: 
+# 'image': single image.
+# 'stream':  video stream
+# 'int':  camera device index
+running_mode: 'image'
+# num_poses: how many people will detect.
+num_poses: 1
+#
+model_options:
+    min_detection_confidence: 0.5
+    min_pose_presence_confidence: 0.5
+    min_tracking_confidence: 0.5
+    output_segmentation_masks: False
+    draw: False
+
+# landmarks number
+num_landmarks: 33
+#
+landmarks: # odd number means left, even number means right
+    head:
+        nose: 0
+        eye: 1 2 3 7 4 5 6 8
+        mouth: 9 10
+    body:
+        hand: 15 17 19 21 16 18 20 22
+        arm: 11 13 15 12 14 16
+        trunk:
+            shoulder: 11 12
+            hip: 23 24
+        leg: 23 25 27 24 26 28
+        foot: 27 29 31 28 30 32
+
+camera:
+    fx: 743.353
+    fy: 743.443
+    cx: 956.802
+    cy: 540.855
+    s: 1.000    # scale

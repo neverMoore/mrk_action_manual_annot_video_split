@@ -59,7 +59,6 @@ _MODEL_BY_COMPLEXITY = {
 @dataclass
 class PoseConfig:
     """姿态检测配置。"""
-
     model_complexity: int = 1                      # 0=Lite, 1=Full, 2=Heavy
     model_asset_path: Optional[str] = None         # 显式指定 .task 路径（优先）
     min_detection_confidence: float = 0.5
