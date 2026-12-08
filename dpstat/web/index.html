@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dpstat · 动作分析可视化</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <strong>dpstat</strong>
+    <span class="sub">动作分析可视化</span>
+  </div>
+  <div class="topbar-actions">
+    <label class="file-btn">
+      <input type="file" id="fileInput" accept="video/*" hidden>
+      加载视频文件
+    </label>
+
+    <!-- 关键点 index：输入 0-32，定位并选中该关键点 -->
+    <label class="tool-field" title="输入关键点 index(0-32)，定位到该点并选中">
+      <span class="tool-label">关键点</span>
+      <input type="number" id="topLmIndex" class="idx-input" min="0" max="32"
+             step="1" placeholder="0-32" value="27">
+      <button type="button" id="topLmIndexBtn" class="mini-btn">定位</button>
+    </label>
+
+    <!-- 动作切分：选择切分方式 -->
+    <label class="tool-field" title="选择动作切分方式">
+      <span class="tool-label">动作切分</span>
+      <select id="segmentSelect">
+        <option value="none">不切分</option>
+        <option value="auto" selected>自动计数</option>
+        <option value="manual">手动区间</option>
+      </select>
+    </label>
+
+    <label class="tool-field" title="评分模板">
+      <span class="tool-label">模板</span>
+      <select id="profileSelect">
+        <option value="generic">generic</option>
+        <option value="squat">squat</option>
+        <option value="curl">curl</option>
+        <option value="lateral_raise">lateral_raise</option>
+      </select>
+    </label>
+
+    <span id="statusText" class="status">就绪</span>
+  </div>
+</header>
+
+<div id="progressBar" class="progress hidden"><div id="progressFill"></div></div>
+
+<main class="layout">
+
+  <!-- 左侧：视频 + 控制 -->
+  <section class="panel video-panel">
+    <div class="video-wrap">
+      <video id="video" playsinline preload="metadata"></video>
+      <canvas id="overlay"></canvas>
+      <div id="videoPlaceholder" class="placeholder">
+        点击右上角「加载视频文件」开始
+      </div>
+      <div id="videoError" class="video-error hidden"></div>
+    </div>
+
+    <div class="controls">
+      <button id="playBtn" class="ctrl" disabled> ▶ 播放</button>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.001" disabled>
+      <span id="timeLabel" class="time">0.00 / 0.00 s</span>
+      <label class="chk"><input type="checkbox" id="showSkeleton" checked> 骨架</label>
+      <label class="chk"><input type="checkbox" id="muteChk"> 静音</label>
+    </div>
+
+    <div class="score-box" id="scoreBox"></div>
+
+    <!-- ============ 动作规范性评估（紧贴视频下方，宽度随视频列） ============ -->
+    <section class="feedback-panel" id="feedbackPanel">
+      <div class="feedback-head">
+        <h2>动作规范性评估</h2>
+        <span class="badge idle" id="verdictBadge">待分析</span>
+      </div>
+
+      <div class="feedback-body" id="feedbackBody">
+        <div class="feedback-verdict-line" id="verdictText">
+          完成分析后这里会给出动作是否标准及原因
+        </div>
+
+        <div class="feedback-empty" id="feedbackEmpty">
+          暂无评估结果
+        </div>
+
+        <div class="feedback-content hidden" id="feedbackContent">
+          <div class="feedback-col">
+            <h3 class="col-title">
+              <span class="icon-problem">!</span> 不标准的原因
+              <span class="count" id="issueCount">0</span>
+            </h3>
+            <ul class="issue-list" id="issueList"></ul>
+          </div>
+
+          <div class="feedback-col">
+            <h3 class="col-title">
+              <span class="icon-pass">✓</span> 表现良好的方面
+              <span class="count ok" id="passCount">0</span>
+            </h3>
+            <ul class="pass-list" id="passList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 右侧：曲线 -->
+  <section class="charts">
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>关键点 2D 位置</h3>
+        <div class="chart-tools">
+          <input type="number" id="lmIndex" class="idx-input" min="0" max="32"
+                 step="1" placeholder="index" title="按 index(0-32) 选中关键点">
+          <button type="button" id="lmIndexBtn" class="mini-btn">选</button>
+          <select id="landmarkSelect" class="multi" multiple size="4"></select>
+        </div>
+      </div>
+      <canvas class="chart" id="chartPos"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>关节角度</h3>
+        <select id="jointSelect" class="multi" multiple size="4"></select>
+      </div>
+      <canvas class="chart" id="chartAngle"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>关节角速度 (°/s)</h3>
+        <span class="hint">跟随上方关节选择</span>
+      </div>
+      <canvas class="chart" id="chartAngVel"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>关节角加速度 (°/s²)</h3>
+        <span class="hint">跟随上方关节选择</span>
+      </div>
+      <canvas class="chart" id="chartAngAcc"></canvas>
+    </div>
+
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
