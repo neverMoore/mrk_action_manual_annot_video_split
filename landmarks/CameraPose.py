@@ -16,7 +16,13 @@ class HumanPose:
     """
     def __init__(self, camera=None, im_shape=[1080, 1920]): # im_shape: height, width
         self.camera = camera
+        self.camera_pose = [0, 0, 0] # pitch, yaw, roll
         self.im_shape = im_shape
+        # compute
+        self._pitch, self._yaw, self._roll = 0,0,0
+        self.rotation_mtx = []
+        self.rvec = np.zeros((3,1))
+        self.transl = np.zeros((3,1))
     
     @staticmethod
     def _solve(world_pose, image_pose, camera):
@@ -34,7 +40,10 @@ class HumanPose:
         else:
             RuntimeWarning("solve failed")
             return None, None
-        
+    @staticmethod
+    def _create_orthographic_camera():
+        orithographic_rot = np.hstack((np.eye(3), np.zeros((3,1)))) # 3x4, dropout the z .
+        return orithographic_rot
 
     def solve_pose(self, frame_landmarks, landmarks_inds):
         pose_landmarks = frame_landmarks.get('pose_landmarks', False)
@@ -49,12 +58,50 @@ class HumanPose:
         image_pose = np.asarray(image_pose)
         world_pose = np.asarray(world_pose) 
         rvec, tvec = self._solve(world_pose, image_pose, self.camera)
+        self.rvec, self.tvec = rvec, tvec
+        
         rotation_matrix, _ = cv2.Rodrigues(rvec)
-        pitch, yaw, roll = R.from_matrix(rotation_matrix).as_euler('zxy', degrees=True)
+        self.rotation_mtx = rotation_matrix
+        
+        pitch, yaw, roll = R.from_matrix(rotation_matrix).as_euler('xyz', degrees=True)
+        self._pitch, self._yaw, self._roll = pitch, yaw, roll
+        
         return [pitch, yaw, roll]
 
-    def an_angles(self):
-        return 0
+    @property
+    def pitch(self):
+        return self._pitch
+    @property
+    def yaw(self):
+        return self._yaw
+    @property
+    def roll(self):
+        return self._roll
+    
+    def ortho_project(self, result):
+        rot = self._create_orthographic_camera()
+        world_landmarks = result['world_landmarks']
+        
+        if not isinstance(world_landmarks, np.ndarray):
+            world_landmarks = np.asarray(world_landmarks)
+        if world_landmarks.shape[1] > 3:
+            world_landmarks = world_landmarks[:,:3]
+        cam_landmarks = (self.rotation_mtx @ world_landmarks.T + self.tvec).T
+        
+        camera = np.array([
+                [self.camera['fx'], 0, self.camera['cx']],
+                [0, self.camera['fy'], self.camera['cy']],
+                [0 , 0, 1]
+            ], dtype=np.float64)
+        
+        projected_points, _ = cv2.projectPoints(
+            cam_landmarks.reshape(-1,1,3),
+            np.zeros((3, 1)),
+            np.zeros((3, 1)),
+            camera,
+            np.zeros((4,1))
+        )
+        return projected_points.reshape(-1, 2)
 
 
 if __name__ == '__main__':
@@ -71,4 +118,14 @@ if __name__ == '__main__':
 
     human_pose = HumanPose(estimator.camera, img_arr.shape[:2])
     human_pose.solve_pose(result, [11, 12, 23, 24])
+    print("Running result\n\t: roll: %0.2f, yaw: %0.2f, pitch: %0.2f" % (human_pose.roll, human_pose.yaw, human_pose.pitch))
+    
+    # test orthographic projection.
+    projected_points = human_pose.ortho_project(result)
+    print(projected_points)
+    
+    pose_landmarks = result['pose_landmarks'][:,:2]
+    pose_landmarks = np.multiply(pose_landmarks, np.array([img_arr.shape[1],img_arr.shape[0]]))
+    print(pose_landmarks)
+    
 
