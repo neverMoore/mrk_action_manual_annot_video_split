@@ -101,7 +101,9 @@ class HumanPose:
             camera,
             np.zeros((4,1))
         )
-        return projected_points.reshape(-1, 2)
+        projected_points = projected_points.reshape(-1, 2)
+        # return np.multiply(projected_points, np.array(self.im_shape[1], self.im_shape[0]))
+        return projected_points
 
 
 if __name__ == '__main__':

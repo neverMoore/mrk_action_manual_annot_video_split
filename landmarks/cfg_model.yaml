@@ -5,7 +5,7 @@
 #   huge:
 model_complexity: full
 # model file
-model_asset: null # F:/Downloads/pose_landmarker_full2.task
+model_asset: F:/Downloads/pose_landmarker_full2.task
 # running_mode: 
 # 'image': single image.
 # 'stream':  video stream

@@ -181,7 +181,7 @@ class PoseLandMarker:
             [[lm.x, lm.y, lm.z, lm.visibility, lm.presence] for lm in result.pose_world_landmarks[0]]
         )
 
-        return {"pose_landmarks": pose_landmarks, "world_landmarks": world_pose_landmarks}
+        return {"pose_landmarks": pose_landmarks, "world_landmarks": world_pose_landmarks, "raws":result}
 
     def _draw(self, image_bgr: np.ndarray, result) -> np.ndarray:
         """把检测结果绘制到图像上（原地修改并返回）。"""
@@ -210,7 +210,7 @@ class PoseLandMarker:
 
     # ---------------- 检测：视频 / 摄像头 ----------------
     def estimate_video(self, source, draw: bool = False, progress_cb=None):
-        cap = cv2.VideoCapture(source)
+        cap = cv2.VideoCapture(source, cv2.CAP_FFMPEG)
         if not cap.isOpened():
             cap.release()
             raise ValueError(f"Can not open: {source}")
@@ -228,6 +228,7 @@ class PoseLandMarker:
                 if not ret:
                     break
                 timestamp_ms = int(frame_idx * 1000 / fps)
+                frame2 = self._to_mp_image(frame)
                 result = self.estimator.detect_for_video(self._to_mp_image(frame), timestamp_ms)
                 frame_idx += 1
 
@@ -264,10 +265,11 @@ if __name__ == "__main__":
 
     cfg_file = Path().cwd().resolve() / 'landmarks/cfg_model.yaml'
     estimator = PoseLandMarker(cfg_file)
-    img_arr = cv2.imread(img_file, cv2.IMREAD_UNCHANGED)
-    result = estimator(img_arr, draw=True)
-    print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
+    # img_arr = cv2.imread(img_file, cv2.IMREAD_UNCHANGED)
+    # result = estimator(img_arr, draw=True)
+    # print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
 
-    video_file = f"f:/01Work/IMG_9904.mp4"
+    video_file = r"f:/01Work/IMG_9904.mp4"
+    video_file = r"F:\test_data\20261204\ces_viewpoints\IMG_3098.MOV"
     v_result = estimator(video_file, draw=True)
     print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
