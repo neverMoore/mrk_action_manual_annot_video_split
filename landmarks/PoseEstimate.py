@@ -252,10 +252,16 @@ class PoseLandMarker:
         if isinstance(source, np.ndarray): # image
             return self.estimate_image(source, draw=draw)
         return self.estimate_video(source, draw=draw)
-
+    
+    def estimate_for_video(self, source, timestamp):
+        result = self.estimator.detect_for_video(source, timestamp)
+        return self._extract(result)
     # ---------------- 便捷调用 ----------------
-    def __call__(self, source, draw: bool = False, progress_cb=None):
-        return self.estimate_landmarks(source, draw=draw, progress_cb=progress_cb)
+    def __call__(self, source, draw: bool = False, progress_cb=None, timestamp=None):
+        if timestamp is None:
+            return self.estimate_landmarks(source, draw=draw, progress_cb=progress_cb)
+        else:
+            return self.estimate_for_video(source, timestamp)
 
 if __name__ == "__main__":
     from pathlib import Path

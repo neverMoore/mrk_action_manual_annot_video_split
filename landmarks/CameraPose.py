@@ -46,6 +46,8 @@ class HumanPose:
         return orithographic_rot
 
     def solve_pose(self, frame_landmarks, landmarks_inds):
+        if not frame_landmarks:
+            return [None, None, None]
         pose_landmarks = frame_landmarks.get('pose_landmarks', False)
         world_landmarks = frame_landmarks.get('world_landmarks', False)
         image_pose = []
@@ -102,7 +104,6 @@ class HumanPose:
             np.zeros((4,1))
         )
         projected_points = projected_points.reshape(-1, 2)
-        # return np.multiply(projected_points, np.array(self.im_shape[1], self.im_shape[0]))
         return projected_points
 
 

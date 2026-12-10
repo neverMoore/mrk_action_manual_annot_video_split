@@ -10,7 +10,7 @@ model_asset: F:/Downloads/pose_landmarker_full2.task
 # 'image': single image.
 # 'stream':  video stream
 # 'int':  camera device index
-running_mode: image
+running_mode: video
 # num_poses: how many people will detect.
 num_poses: 1
 #
