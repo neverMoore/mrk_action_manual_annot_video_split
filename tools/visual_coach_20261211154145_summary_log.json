@@ -1,0 +1,1255 @@
+{
+  "format": "sports-video-annotator-log",
+  "version": 1,
+  "mode": "intervals",
+  "exported_at": "2026-12-11T21:58:18",
+  "video": {
+    "name": "visual_coach_20261211154145.MP4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.924,
+    "rotation": 0,
+    "original_total_frames": 12002
+  },
+  "trim": {
+    "trim_in": 786,
+    "trim_out": 11828,
+    "head_trimmed_frames": 785,
+    "tail_trimmed_frames": 174,
+    "valid_total_frames": 11043,
+    "frame_index_base": 1,
+    "zero_mapped_range": [
+      1,
+      11043
+    ],
+    "source_range": [
+      786,
+      11828
+    ]
+  },
+  "dual_view": null,
+  "summary": {
+    "valid_action_count": 50,
+    "event_count": 56
+  },
+  "actions": [
+    {
+      "rep_index": 1,
+      "name": "Rep_1",
+      "frame_range": [
+        1,
+        57
+      ],
+      "start_frame": 1,
+      "end_frame": 57,
+      "duration_frames": 57,
+      "remark": ""
+    },
+    {
+      "rep_index": 2,
+      "name": "Rep_2",
+      "frame_range": [
+        173,
+        243
+      ],
+      "start_frame": 173,
+      "end_frame": 243,
+      "duration_frames": 71,
+      "remark": ""
+    },
+    {
+      "rep_index": 3,
+      "name": "Rep_3",
+      "frame_range": [
+        264,
+        339
+      ],
+      "start_frame": 264,
+      "end_frame": 339,
+      "duration_frames": 76,
+      "remark": ""
+    },
+    {
+      "rep_index": 4,
+      "name": "Rep_4",
+      "frame_range": [
+        459,
+        526
+      ],
+      "start_frame": 459,
+      "end_frame": 526,
+      "duration_frames": 68,
+      "remark": ""
+    },
+    {
+      "rep_index": 5,
+      "name": "Rep_5",
+      "frame_range": [
+        532,
+        618
+      ],
+      "start_frame": 532,
+      "end_frame": 618,
+      "duration_frames": 87,
+      "remark": ""
+    },
+    {
+      "rep_index": 6,
+      "name": "Rep_6",
+      "frame_range": [
+        628,
+        691
+      ],
+      "start_frame": 628,
+      "end_frame": 691,
+      "duration_frames": 64,
+      "remark": ""
+    },
+    {
+      "rep_index": 7,
+      "name": "Rep_7",
+      "frame_range": [
+        707,
+        767
+      ],
+      "start_frame": 707,
+      "end_frame": 767,
+      "duration_frames": 61,
+      "remark": ""
+    },
+    {
+      "rep_index": 8,
+      "name": "Rep_8",
+      "frame_range": [
+        942,
+        1009
+      ],
+      "start_frame": 942,
+      "end_frame": 1009,
+      "duration_frames": 68,
+      "remark": ""
+    },
+    {
+      "rep_index": 9,
+      "name": "Rep_9",
+      "frame_range": [
+        1102,
+        1166
+      ],
+      "start_frame": 1102,
+      "end_frame": 1166,
+      "duration_frames": 65,
+      "remark": ""
+    },
+    {
+      "rep_index": 10,
+      "name": "Rep_10",
+      "frame_range": [
+        1168,
+        1232
+      ],
+      "start_frame": 1168,
+      "end_frame": 1232,
+      "duration_frames": 65,
+      "remark": ""
+    },
+    {
+      "rep_index": 11,
+      "name": "Rep_11",
+      "frame_range": [
+        2771,
+        2832
+      ],
+      "start_frame": 2771,
+      "end_frame": 2832,
+      "duration_frames": 62,
+      "remark": ""
+    },
+    {
+      "rep_index": 12,
+      "name": "Rep_12",
+      "frame_range": [
+        2889,
+        2968
+      ],
+      "start_frame": 2889,
+      "end_frame": 2968,
+      "duration_frames": 80,
+      "remark": ""
+    },
+    {
+      "rep_index": 13,
+      "name": "Rep_13",
+      "frame_range": [
+        3001,
+        3067
+      ],
+      "start_frame": 3001,
+      "end_frame": 3067,
+      "duration_frames": 67,
+      "remark": ""
+    },
+    {
+      "rep_index": 14,
+      "name": "Rep_14",
+      "frame_range": [
+        3078,
+        3151
+      ],
+      "start_frame": 3078,
+      "end_frame": 3151,
+      "duration_frames": 74,
+      "remark": ""
+    },
+    {
+      "rep_index": 15,
+      "name": "Rep_15",
+      "frame_range": [
+        3152,
+        3221
+      ],
+      "start_frame": 3152,
+      "end_frame": 3221,
+      "duration_frames": 70,
+      "remark": ""
+    },
+    {
+      "rep_index": 16,
+      "name": "Rep_16",
+      "frame_range": [
+        4165,
+        4232
+      ],
+      "start_frame": 4165,
+      "end_frame": 4232,
+      "duration_frames": 68,
+      "remark": ""
+    },
+    {
+      "rep_index": 17,
+      "name": "Rep_17",
+      "frame_range": [
+        4285,
+        4354
+      ],
+      "start_frame": 4285,
+      "end_frame": 4354,
+      "duration_frames": 70,
+      "remark": ""
+    },
+    {
+      "rep_index": 18,
+      "name": "Rep_18",
+      "frame_range": [
+        4358,
+        4443
+      ],
+      "start_frame": 4358,
+      "end_frame": 4443,
+      "duration_frames": 86,
+      "remark": ""
+    },
+    {
+      "rep_index": 19,
+      "name": "Rep_19",
+      "frame_range": [
+        4447,
+        4529
+      ],
+      "start_frame": 4447,
+      "end_frame": 4529,
+      "duration_frames": 83,
+      "remark": ""
+    },
+    {
+      "rep_index": 20,
+      "name": "Rep_20",
+      "frame_range": [
+        4533,
+        4598
+      ],
+      "start_frame": 4533,
+      "end_frame": 4598,
+      "duration_frames": 66,
+      "remark": ""
+    },
+    {
+      "rep_index": 21,
+      "name": "Rep_21",
+      "frame_range": [
+        4691,
+        4772
+      ],
+      "start_frame": 4691,
+      "end_frame": 4772,
+      "duration_frames": 82,
+      "remark": ""
+    },
+    {
+      "rep_index": 22,
+      "name": "Rep_22",
+      "frame_range": [
+        4776,
+        4861
+      ],
+      "start_frame": 4776,
+      "end_frame": 4861,
+      "duration_frames": 86,
+      "remark": ""
+    },
+    {
+      "rep_index": 23,
+      "name": "Rep_23",
+      "frame_range": [
+        5642,
+        5726
+      ],
+      "start_frame": 5642,
+      "end_frame": 5726,
+      "duration_frames": 85,
+      "remark": ""
+    },
+    {
+      "rep_index": 24,
+      "name": "Rep_24",
+      "frame_range": [
+        5789,
+        5860
+      ],
+      "start_frame": 5789,
+      "end_frame": 5860,
+      "duration_frames": 72,
+      "remark": ""
+    },
+    {
+      "rep_index": 25,
+      "name": "Rep_25",
+      "frame_range": [
+        5861,
+        5929
+      ],
+      "start_frame": 5861,
+      "end_frame": 5929,
+      "duration_frames": 69,
+      "remark": ""
+    },
+    {
+      "rep_index": 26,
+      "name": "Rep_26",
+      "frame_range": [
+        5959,
+        6019
+      ],
+      "start_frame": 5959,
+      "end_frame": 6019,
+      "duration_frames": 61,
+      "remark": ""
+    },
+    {
+      "rep_index": 27,
+      "name": "Rep_27",
+      "frame_range": [
+        6020,
+        6079
+      ],
+      "start_frame": 6020,
+      "end_frame": 6079,
+      "duration_frames": 60,
+      "remark": ""
+    },
+    {
+      "rep_index": 28,
+      "name": "Rep_28",
+      "frame_range": [
+        7084,
+        7147
+      ],
+      "start_frame": 7084,
+      "end_frame": 7147,
+      "duration_frames": 64,
+      "remark": ""
+    },
+    {
+      "rep_index": 29,
+      "name": "Rep_29",
+      "frame_range": [
+        7156,
+        7214
+      ],
+      "start_frame": 7156,
+      "end_frame": 7214,
+      "duration_frames": 59,
+      "remark": ""
+    },
+    {
+      "rep_index": 30,
+      "name": "Rep_30",
+      "frame_range": [
+        7215,
+        7285
+      ],
+      "start_frame": 7215,
+      "end_frame": 7285,
+      "duration_frames": 71,
+      "remark": ""
+    },
+    {
+      "rep_index": 31,
+      "name": "Rep_31",
+      "frame_range": [
+        7430,
+        7486
+      ],
+      "start_frame": 7430,
+      "end_frame": 7486,
+      "duration_frames": 57,
+      "remark": ""
+    },
+    {
+      "rep_index": 32,
+      "name": "Rep_32",
+      "frame_range": [
+        7505,
+        7561
+      ],
+      "start_frame": 7505,
+      "end_frame": 7561,
+      "duration_frames": 57,
+      "remark": ""
+    },
+    {
+      "rep_index": 33,
+      "name": "Rep_33",
+      "frame_range": [
+        7571,
+        7632
+      ],
+      "start_frame": 7571,
+      "end_frame": 7632,
+      "duration_frames": 62,
+      "remark": ""
+    },
+    {
+      "rep_index": 34,
+      "name": "Rep_34",
+      "frame_range": [
+        7687,
+        7734
+      ],
+      "start_frame": 7687,
+      "end_frame": 7734,
+      "duration_frames": 48,
+      "remark": ""
+    },
+    {
+      "rep_index": 35,
+      "name": "Rep_35",
+      "frame_range": [
+        7857,
+        7904
+      ],
+      "start_frame": 7857,
+      "end_frame": 7904,
+      "duration_frames": 48,
+      "remark": ""
+    },
+    {
+      "rep_index": 36,
+      "name": "Rep_36",
+      "frame_range": [
+        7920,
+        7964
+      ],
+      "start_frame": 7920,
+      "end_frame": 7964,
+      "duration_frames": 45,
+      "remark": ""
+    },
+    {
+      "rep_index": 37,
+      "name": "Rep_37",
+      "frame_range": [
+        7992,
+        8038
+      ],
+      "start_frame": 7992,
+      "end_frame": 8038,
+      "duration_frames": 47,
+      "remark": ""
+    },
+    {
+      "rep_index": 38,
+      "name": "Rep_38",
+      "frame_range": [
+        8064,
+        8114
+      ],
+      "start_frame": 8064,
+      "end_frame": 8114,
+      "duration_frames": 51,
+      "remark": ""
+    },
+    {
+      "rep_index": 39,
+      "name": "Rep_39",
+      "frame_range": [
+        8134,
+        8188
+      ],
+      "start_frame": 8134,
+      "end_frame": 8188,
+      "duration_frames": 55,
+      "remark": ""
+    },
+    {
+      "rep_index": 40,
+      "name": "Rep_40",
+      "frame_range": [
+        8206,
+        8252
+      ],
+      "start_frame": 8206,
+      "end_frame": 8252,
+      "duration_frames": 47,
+      "remark": ""
+    },
+    {
+      "rep_index": 41,
+      "name": "Rep_41",
+      "frame_range": [
+        8354,
+        8433
+      ],
+      "start_frame": 8354,
+      "end_frame": 8433,
+      "duration_frames": 80,
+      "remark": ""
+    },
+    {
+      "rep_index": 42,
+      "name": "Rep_42",
+      "frame_range": [
+        8454,
+        8521
+      ],
+      "start_frame": 8454,
+      "end_frame": 8521,
+      "duration_frames": 68,
+      "remark": ""
+    },
+    {
+      "rep_index": 43,
+      "name": "Rep_43",
+      "frame_range": [
+        10019,
+        10084
+      ],
+      "start_frame": 10019,
+      "end_frame": 10084,
+      "duration_frames": 66,
+      "remark": ""
+    },
+    {
+      "rep_index": 44,
+      "name": "Rep_44",
+      "frame_range": [
+        10098,
+        10159
+      ],
+      "start_frame": 10098,
+      "end_frame": 10159,
+      "duration_frames": 62,
+      "remark": ""
+    },
+    {
+      "rep_index": 45,
+      "name": "Rep_45",
+      "frame_range": [
+        10188,
+        10243
+      ],
+      "start_frame": 10188,
+      "end_frame": 10243,
+      "duration_frames": 56,
+      "remark": ""
+    },
+    {
+      "rep_index": 46,
+      "name": "Rep_46",
+      "frame_range": [
+        10329,
+        10384
+      ],
+      "start_frame": 10329,
+      "end_frame": 10384,
+      "duration_frames": 56,
+      "remark": ""
+    },
+    {
+      "rep_index": 47,
+      "name": "Rep_47",
+      "frame_range": [
+        10475,
+        10530
+      ],
+      "start_frame": 10475,
+      "end_frame": 10530,
+      "duration_frames": 56,
+      "remark": ""
+    },
+    {
+      "rep_index": 48,
+      "name": "Rep_48",
+      "frame_range": [
+        10565,
+        10631
+      ],
+      "start_frame": 10565,
+      "end_frame": 10631,
+      "duration_frames": 67,
+      "remark": ""
+    },
+    {
+      "rep_index": 49,
+      "name": "Rep_49",
+      "frame_range": [
+        10840,
+        10906
+      ],
+      "start_frame": 10840,
+      "end_frame": 10906,
+      "duration_frames": 67,
+      "remark": ""
+    },
+    {
+      "rep_index": 50,
+      "name": "Rep_50",
+      "frame_range": [
+        10995,
+        11043
+      ],
+      "start_frame": 10995,
+      "end_frame": 11043,
+      "duration_frames": 49,
+      "remark": ""
+    }
+  ],
+  "events": [
+    {
+      "event_index": 1,
+      "type": "single_frame",
+      "frame": 25,
+      "frame_range": null,
+      "start_frame": 25,
+      "end_frame": 25,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 2,
+      "type": "single_frame",
+      "frame": 188,
+      "frame_range": null,
+      "start_frame": 188,
+      "end_frame": 188,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 3,
+      "type": "single_frame",
+      "frame": 287,
+      "frame_range": null,
+      "start_frame": 287,
+      "end_frame": 287,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 4,
+      "type": "single_frame",
+      "frame": 459,
+      "frame_range": null,
+      "start_frame": 459,
+      "end_frame": 459,
+      "duration_frames": 1,
+      "label": "额外-没有达到起始位置",
+      "remark": ""
+    },
+    {
+      "event_index": 5,
+      "type": "single_frame",
+      "frame": 475,
+      "frame_range": null,
+      "start_frame": 475,
+      "end_frame": 475,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 6,
+      "type": "single_frame",
+      "frame": 587,
+      "frame_range": null,
+      "start_frame": 587,
+      "end_frame": 587,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 7,
+      "type": "single_frame",
+      "frame": 618,
+      "frame_range": null,
+      "start_frame": 618,
+      "end_frame": 618,
+      "duration_frames": 1,
+      "label": "姿态-下放过多",
+      "remark": ""
+    },
+    {
+      "event_index": 8,
+      "type": "single_frame",
+      "frame": 628,
+      "frame_range": null,
+      "start_frame": 628,
+      "end_frame": 628,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 9,
+      "type": "single_frame",
+      "frame": 707,
+      "frame_range": null,
+      "start_frame": 707,
+      "end_frame": 707,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 10,
+      "type": "single_frame",
+      "frame": 942,
+      "frame_range": null,
+      "start_frame": 942,
+      "end_frame": 942,
+      "duration_frames": 1,
+      "label": "俯身飞鸟",
+      "remark": ""
+    },
+    {
+      "event_index": 11,
+      "type": "single_frame",
+      "frame": 1102,
+      "frame_range": null,
+      "start_frame": 1102,
+      "end_frame": 1102,
+      "duration_frames": 1,
+      "label": "俯身飞鸟",
+      "remark": ""
+    },
+    {
+      "event_index": 12,
+      "type": "single_frame",
+      "frame": 1124,
+      "frame_range": null,
+      "start_frame": 1124,
+      "end_frame": 1124,
+      "duration_frames": 1,
+      "label": "姿态-俯身不足",
+      "remark": ""
+    },
+    {
+      "event_index": 13,
+      "type": "single_frame",
+      "frame": 1168,
+      "frame_range": null,
+      "start_frame": 1168,
+      "end_frame": 1168,
+      "duration_frames": 1,
+      "label": "俯身飞鸟",
+      "remark": ""
+    },
+    {
+      "event_index": 14,
+      "type": "single_frame",
+      "frame": 1199,
+      "frame_range": null,
+      "start_frame": 1199,
+      "end_frame": 1199,
+      "duration_frames": 1,
+      "label": "姿态-俯身不足",
+      "remark": ""
+    },
+    {
+      "event_index": 15,
+      "type": "single_frame",
+      "frame": 2771,
+      "frame_range": null,
+      "start_frame": 2771,
+      "end_frame": 2771,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 16,
+      "type": "single_frame",
+      "frame": 2916,
+      "frame_range": null,
+      "start_frame": 2916,
+      "end_frame": 2916,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 17,
+      "type": "single_frame",
+      "frame": 3001,
+      "frame_range": null,
+      "start_frame": 3001,
+      "end_frame": 3001,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 18,
+      "type": "single_frame",
+      "frame": 3078,
+      "frame_range": null,
+      "start_frame": 3078,
+      "end_frame": 3078,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 19,
+      "type": "single_frame",
+      "frame": 3152,
+      "frame_range": null,
+      "start_frame": 3152,
+      "end_frame": 3152,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 20,
+      "type": "single_frame",
+      "frame": 4188,
+      "frame_range": null,
+      "start_frame": 4188,
+      "end_frame": 4188,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 21,
+      "type": "single_frame",
+      "frame": 4205,
+      "frame_range": null,
+      "start_frame": 4205,
+      "end_frame": 4205,
+      "duration_frames": 1,
+      "label": "行程-任意一侧行程较小",
+      "remark": ""
+    },
+    {
+      "event_index": 22,
+      "type": "single_frame",
+      "frame": 4285,
+      "frame_range": null,
+      "start_frame": 4285,
+      "end_frame": 4285,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 23,
+      "type": "single_frame",
+      "frame": 4358,
+      "frame_range": null,
+      "start_frame": 4358,
+      "end_frame": 4358,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 24,
+      "type": "single_frame",
+      "frame": 4447,
+      "frame_range": null,
+      "start_frame": 4447,
+      "end_frame": 4447,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 25,
+      "type": "single_frame",
+      "frame": 4533,
+      "frame_range": null,
+      "start_frame": 4533,
+      "end_frame": 4533,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 26,
+      "type": "single_frame",
+      "frame": 4691,
+      "frame_range": null,
+      "start_frame": 4691,
+      "end_frame": 4691,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 27,
+      "type": "single_frame",
+      "frame": 4776,
+      "frame_range": null,
+      "start_frame": 4776,
+      "end_frame": 4776,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 28,
+      "type": "single_frame",
+      "frame": 5642,
+      "frame_range": null,
+      "start_frame": 5642,
+      "end_frame": 5642,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 29,
+      "type": "single_frame",
+      "frame": 5789,
+      "frame_range": null,
+      "start_frame": 5789,
+      "end_frame": 5789,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 30,
+      "type": "single_frame",
+      "frame": 5861,
+      "frame_range": null,
+      "start_frame": 5861,
+      "end_frame": 5861,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 31,
+      "type": "single_frame",
+      "frame": 5893,
+      "frame_range": null,
+      "start_frame": 5893,
+      "end_frame": 5893,
+      "duration_frames": 1,
+      "label": "肩推-姿态-下放过多",
+      "remark": ""
+    },
+    {
+      "event_index": 32,
+      "type": "single_frame",
+      "frame": 5959,
+      "frame_range": null,
+      "start_frame": 5959,
+      "end_frame": 5959,
+      "duration_frames": 1,
+      "label": "俯身飞鸟",
+      "remark": ""
+    },
+    {
+      "event_index": 33,
+      "type": "single_frame",
+      "frame": 6020,
+      "frame_range": null,
+      "start_frame": 6020,
+      "end_frame": 6020,
+      "duration_frames": 1,
+      "label": "俯身飞鸟",
+      "remark": ""
+    },
+    {
+      "event_index": 34,
+      "type": "single_frame",
+      "frame": 7084,
+      "frame_range": null,
+      "start_frame": 7084,
+      "end_frame": 7084,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 35,
+      "type": "single_frame",
+      "frame": 7156,
+      "frame_range": null,
+      "start_frame": 7156,
+      "end_frame": 7156,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 36,
+      "type": "single_frame",
+      "frame": 7215,
+      "frame_range": null,
+      "start_frame": 7215,
+      "end_frame": 7215,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 37,
+      "type": "single_frame",
+      "frame": 7430,
+      "frame_range": null,
+      "start_frame": 7430,
+      "end_frame": 7430,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 38,
+      "type": "single_frame",
+      "frame": 7505,
+      "frame_range": null,
+      "start_frame": 7505,
+      "end_frame": 7505,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 39,
+      "type": "single_frame",
+      "frame": 7571,
+      "frame_range": null,
+      "start_frame": 7571,
+      "end_frame": 7571,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 40,
+      "type": "single_frame",
+      "frame": 7687,
+      "frame_range": null,
+      "start_frame": 7687,
+      "end_frame": 7687,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 41,
+      "type": "single_frame",
+      "frame": 7857,
+      "frame_range": null,
+      "start_frame": 7857,
+      "end_frame": 7857,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 42,
+      "type": "single_frame",
+      "frame": 7920,
+      "frame_range": null,
+      "start_frame": 7920,
+      "end_frame": 7920,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 43,
+      "type": "single_frame",
+      "frame": 7992,
+      "frame_range": null,
+      "start_frame": 7992,
+      "end_frame": 7992,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 44,
+      "type": "single_frame",
+      "frame": 8064,
+      "frame_range": null,
+      "start_frame": 8064,
+      "end_frame": 8064,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 45,
+      "type": "single_frame",
+      "frame": 8134,
+      "frame_range": null,
+      "start_frame": 8134,
+      "end_frame": 8134,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 46,
+      "type": "single_frame",
+      "frame": 8206,
+      "frame_range": null,
+      "start_frame": 8206,
+      "end_frame": 8206,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 47,
+      "type": "single_frame",
+      "frame": 8354,
+      "frame_range": null,
+      "start_frame": 8354,
+      "end_frame": 8354,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 48,
+      "type": "single_frame",
+      "frame": 8454,
+      "frame_range": null,
+      "start_frame": 8454,
+      "end_frame": 8454,
+      "duration_frames": 1,
+      "label": "肩上推举",
+      "remark": ""
+    },
+    {
+      "event_index": 49,
+      "type": "single_frame",
+      "frame": 10053,
+      "frame_range": null,
+      "start_frame": 10053,
+      "end_frame": 10053,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 50,
+      "type": "single_frame",
+      "frame": 10098,
+      "frame_range": null,
+      "start_frame": 10098,
+      "end_frame": 10098,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 51,
+      "type": "single_frame",
+      "frame": 10188,
+      "frame_range": null,
+      "start_frame": 10188,
+      "end_frame": 10188,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 52,
+      "type": "single_frame",
+      "frame": 10357,
+      "frame_range": null,
+      "start_frame": 10357,
+      "end_frame": 10357,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 53,
+      "type": "single_frame",
+      "frame": 10475,
+      "frame_range": null,
+      "start_frame": 10475,
+      "end_frame": 10475,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 54,
+      "type": "single_frame",
+      "frame": 10565,
+      "frame_range": null,
+      "start_frame": 10565,
+      "end_frame": 10565,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 55,
+      "type": "single_frame",
+      "frame": 10840,
+      "frame_range": null,
+      "start_frame": 10840,
+      "end_frame": 10840,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    },
+    {
+      "event_index": 56,
+      "type": "single_frame",
+      "frame": 10995,
+      "frame_range": null,
+      "start_frame": 10995,
+      "end_frame": 10995,
+      "duration_frames": 1,
+      "label": "侧平举",
+      "remark": ""
+    }
+  ]
+}
