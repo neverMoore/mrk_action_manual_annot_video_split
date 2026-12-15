@@ -8,6 +8,7 @@ import json
 from datetime import date
 from pathlib import Path
 import warnings
+import copy
 
 
 def detect_encoding(path: str | Path) -> str:
@@ -114,6 +115,13 @@ def extract_data(json_file)->dict:
     encoding = result['encoding'] or "utf-8"
     data = json.loads(raw.decode(encoding))
     return data
+
+def index_in_range(inner_start, inner_end, out_start, out_end):
+    if inner_start >= out_start and inner_end <= out_end:
+        return True
+    else:
+        return False
+    
 class ParseAnnotation:
     def __init__(self, annot_file, video_file=None):
         # self.kwargs = kwargs
@@ -141,7 +149,7 @@ class ParseAnnotation:
     @annot_file.setter
     def annot_file(self, json_file):
         self._json_file = json_file
-    
+        
     def parse(self, file=None):
         if file is None:
             file = self._json_file
@@ -162,7 +170,7 @@ class ParseAnnotation:
         
         actions =  self.data.get('actions', [])
         events = self.data.get('events', [])
-        summary = self.data.get('summary', None)
+        summary = self.data.get('summary', {})
         if len(actions) != summary.get("valid_action_count", 0):
             warning = RuntimeWarning("actions does not equal valid_actions_count: %d vs. %d" % 
                                      (len(actions), summary.get('valid_action_count', 0)))
@@ -172,11 +180,50 @@ class ParseAnnotation:
                                      (len(events), summary.get('event_count', 0)))
             warnings.warn(warning)
         
+        self.fitness = []
+        fitness_type = set()
+        abnormal = set()
+
+        for act in actions:
+            rep = {
+                "name":None,
+                "range":tuple(),
+                "action":"",
+                "label":None,
+                "event":0
+            }
+            
+            rep["name"] = act["name"]
+            rep["range"] = act["frame_range"]
+            start_frame_index, end_frame_index = act["frame_range"]
+            for evt in events:
+                act_name = evt["label"]
+                start_evt_index = evt["start_frame"]
+                end_evt_index = evt["end_frame"]
+
+                if start_evt_index > end_frame_index:
+                    break
+                if not index_in_range(start_evt_index, end_evt_index, start_frame_index, end_frame_index):
+                    continue
+                
+                rep['event'] = start_evt_index
+                if '-' in act_name:
+                    parts = act_name.split('-')
+                    abnormal.update(parts)
+                    rep['label'] = [parts]
+                else:
+                    rep['action'] = act_name
+                    fitness_type.add(act_name)
+                    rep['label'] = None
+                self.fitness.append(copy.deepcopy(rep))
+
         return self.fitness
+    
+    
 
 
 if __name__ == "__main__":
-    data = parse_annotation(r"E:\00projects\mediapip\CES动作示例&标注log\侧平举错误_summary_log.txt")
+    # data = parse_annotation(r"E:\00projects\mediapip\CES动作示例&标注log\侧平举错误_summary_log.txt")
     # print("视频文件:", data["video_file"])
     # print("总帧数:", data["total_frames"])
     # print("头部裁切:", data["head_cut_frames"])
@@ -193,10 +240,10 @@ if __name__ == "__main__":
     
     ##
     ## new annotated file
-    annot_file = r"E:\00projects\mediapip\atlas_loop\tools\visual_coach_20261211154145_summary_log.json"
-    video_file = r"E:\00projects\mediapip\coach_20261211154145.MP4"
-    store_dir = r"E:\00projects\mediapip\coach"
-    parser = ParseAnnotation(annot_file, video_file)
+    annot_file = "tools/visual_coach_20261211154145_summary_log.json"
+    # video_file = r"E:\00projects\mediapip\coach_20261211154145.MP4"
+    # store_dir = r"E:\00projects\mediapip\coach"
+    parser = ParseAnnotation(annot_file)
     parser.parse()
     
     print("Running over!")
