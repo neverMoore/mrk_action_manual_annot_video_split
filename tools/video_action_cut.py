@@ -9,8 +9,8 @@ import tqdm
 import tempfile
 import shutil
 
-from parse_annot import parse_annotation
-from open_video import open_video, release_video, get_video_base_info
+from tools.parse_annot import parse_annotation
+from tools.open_video import open_video, release_video, get_video_base_info
 
 def glob_data(file_dir:str)->dict:
     file_dir = Path(file_dir)

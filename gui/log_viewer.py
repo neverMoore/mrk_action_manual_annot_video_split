@@ -41,11 +41,11 @@ def build_log_payload(path: str) -> dict:
 
     # 文本标注日志：复用项目已有解析器
     try:
-        from parse_annot import parse_annotation
+        from tools.parse_annot import parse_annotation
     except ImportError:  # 兜底：按项目根路径导入
         import sys
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        from parse_annot import parse_annotation
+        from tools.parse_annot import parse_annotation
 
     parsed = parse_annotation(path)
     return {
