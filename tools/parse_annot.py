@@ -1,15 +1,15 @@
 """
 fitness video annotations parse.
+dirty for various annotated format changing every-time.
 """
 
 import re
-import chardet
 import json
-from datetime import date
-from pathlib import Path
 import warnings
 import copy
-
+from datetime import date
+from pathlib import Path
+import chardet
 
 def detect_encoding(path: str | Path) -> str:
     """尝试 UTF-8，失败则回退 GBK。"""
@@ -23,6 +23,12 @@ def detect_encoding(path: str | Path) -> str:
     raise ValueError(f"无法识别编码: {path}")
 
 def parse_annotation(path: str | Path) -> dict:
+    """
+    path: annotation file path, type of str or Path
+    return:
+        return the parsed result and format is using dict
+    """
+    
     p = Path(path)
     encoding = detect_encoding(p)
     text = p.read_text(encoding=encoding)
@@ -201,7 +207,7 @@ class ParseAnnotation:
         
         fitness = []
         abnormal = set()
-        cnt = 0
+
         for act in self.data["actions"]:
             rep = {
                     "name":None,
@@ -215,9 +221,7 @@ class ParseAnnotation:
             rep["action"] = act.get('name', "")
             rep["name"] = act["label"]
             rep["range"] = [start_frame, end_frame]
-            
-            if cnt in [11, 12,13]:
-                print("debug")
+           
             aids_set = range(start_frame, end_frame)
             for evt in self.data["events"]:
                 evt_start_frame = evt["start_frame"]
@@ -229,14 +233,11 @@ class ParseAnnotation:
                 if len(interset) > 0:
                     rep["label"] = label
                     rep["event"] = [evt_start_frame, evt_end_frame]
-            fitness.append(rep)
-            cnt +=1
-                
+            fitness.append(rep)           
             
         self.annot["fitness"] = fitness
         return fitness
-            
-    
+  
     def _json_type_file(self):
         self.annot["meta"].update({"format": self.data.get("format", None)})
         self.annot["meta"].update({"version": self.data.get("version", None)})
@@ -393,7 +394,6 @@ class ParseAnnotation:
         fitness = self._process_annotations(p.suffix)
         self.annot.update({"fitness": fitness})
         return self.annot
-    
     
 
 
