@@ -279,4 +279,3 @@ if __name__ == "__main__":
     video_file = r"F:\test_data\20261204\ces_viewpoints\IMG_3098.MOV"
     v_result = estimator(video_file, draw=True)
     print("~~~~~~~~~~ exstimate from Running over! ~~~~~~~~~~")
-
